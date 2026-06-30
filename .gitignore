@@ -1,0 +1,18 @@
+# Rust 构建目录
+/target/
+
+# 本地打包输出和 WebView2 运行缓存
+/dist/
+/release/
+*.WebView2/
+
+# 本地配置和日志
+/config.ini
+/logs/
+*.log
+
+# 编辑器和系统文件
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

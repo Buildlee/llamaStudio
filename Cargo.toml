@@ -1,0 +1,21 @@
+[package]
+name = "llamastudio"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+license = "GPL-3.0-or-later"
+
+[[bin]]
+name = "llamaStudio"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[dependencies]
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+tao = "0.35.3"
+wry = "0.55.1"
