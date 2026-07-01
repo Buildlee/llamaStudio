@@ -37,26 +37,34 @@ dist\llamaStudio.exe
 cargo build --release
 ```
 
-## 配置
+## 配置文件
 
-真实配置文件是 `config.ini`，默认不会提交到 GitHub。它通常包含本机路径，例如 llama.cpp 目录、模型目录和路由配置路径。
+真实配置文件是 `llamaStudio\config.ini`。它通常包含本机路径，例如 llama.cpp 目录、模型目录和路由配置路径，所以默认不提交到 Git。
 
-可以参考 `config.example.ini`：
+仓库里提供了 `config.template.ini`。需要手动准备配置时，可以复制一份：
 
-```ini
-llama = C:\llama.cpp\llama-server.exe
-host = 127.0.0.1
-port = 8091
-model_dir = C:\models
+```powershell
+New-Item -ItemType Directory -Force -Path .\llamaStudio
+Copy-Item .\config.template.ini .\llamaStudio\config.ini
 ```
+
+然后改里面这几项：
+
+- `llama`：`llama-server.exe` 的路径
+- `model_dir`：模型目录
+- `model_file`：默认 GGUF 主模型
+- `router`：路由配置文件，可选
+- `port`：本地服务端口
+
+也可以直接在软件界面里填写路径和参数，点击保存后会自动生成 `llamaStudio\config.ini`。
 
 ## 打包
 
-发布时建议只打包 exe 和说明文件，不要上传 WebView2 缓存、模型文件或编译目录。
+发布时建议只打包 exe、说明文件、许可证和配置模板，不要上传 WebView2 缓存、模型文件或编译目录。
 
 ```powershell
 .\build.ps1
-Compress-Archive -Force -Path dist\llamaStudio.exe,README.md,config.example.ini -DestinationPath release\llamaStudio-v0.1.0-windows-x64.zip
+Compress-Archive -Force -Path dist\llamaStudio.exe,README.md,LICENSE,config.template.ini,assets\app-preview.png -DestinationPath release\llamaStudio-v0.1.0-windows-x64.zip
 ```
 
 ## 需要用户自行准备
